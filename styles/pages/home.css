@@ -191,6 +191,15 @@
     }
 }
 
+/* Section des cartes : titre « // Galerie » au-dessus, aligné sur la première carte */
+.two-section {
+    flex-direction: column;
+    align-items: stretch;
+}
+.two-heading {
+    margin-left: -3%; /* même départ que .two */
+}
+
 .two {
     width: 100%;
     height: 80vh;
@@ -300,6 +309,11 @@
 /* Mobile/tablette (≤ 1050px) : titre sur un fondu noir, comme les vignettes de la galerie.
    Sans JavaScript : les 4 cartes l'une sous l'autre. Avec : cube 3D (.two--slicer, plus bas). */
 @media not all and (min-width: 1051px) {
+    .two-heading {
+        width: 100%;
+        max-width: 26rem; /* aligné sur les cartes */
+        margin: 0 auto 1rem;
+    }
     .two {
         flex-direction: column;
         gap: 1.5rem;

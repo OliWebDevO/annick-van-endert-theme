@@ -129,6 +129,7 @@
         // Smartphone : transitions plus vives (le desktop garde les vitesses par défaut, 250/300 ms)
         ...(!window.matchMedia('(min-width: 768px)').matches && { animationSpeed: 120, fadeSpeed: 150 }),
         scaleImageToRatio: true, // les petites photos remplissent la hauteur comme les autres
+        uniqueImages: false, // deux œuvres avec la même photo : sinon la 2e s'ouvre hors visionneuse
       })
     : null;
 
