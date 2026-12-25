@@ -11,9 +11,9 @@
                 <?php while ( $loop->have_posts() ) : $loop->the_post(); ?>
                 <!-- Ce qui doit être "bouclé" -->
                 <div class="s1-txt s2 wow animate__fadeInUp" data-wow-delay="0.1s">
-                    <h3 class="h3">
+                    <div class="h3">
                     <?php the_title(); ?>
-                    </h3>
+                    </div>
                     <h2 class="h2">
                     <?php the_field('sous_titre');?>
                     </h2>

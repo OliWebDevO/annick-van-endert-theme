@@ -17,7 +17,8 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    h3 {
+    h2 {
+        margin-block: 1em; /* mêmes marges que l'ancien h3 */
         color: orange;
         font-family: "Cormorant Garamond", serif;
         font-size: var(--fs-h2);

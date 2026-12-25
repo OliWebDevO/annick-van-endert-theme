@@ -172,5 +172,12 @@
   };
 
   filters.forEach((button) => button.addEventListener('click', () => apply(button.dataset.filter)));
-  layout();
+
+  // Lien depuis l'accueil (/gallery/?filtre=toile) : galerie ouverte sur ce genre
+  const asked = new URLSearchParams(window.location.search).get('filtre');
+  if (asked && filters.some((button) => button.dataset.filter === asked)) {
+    apply(asked);
+  } else {
+    layout();
+  }
 })();

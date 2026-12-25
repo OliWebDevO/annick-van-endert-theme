@@ -24,6 +24,7 @@ footer .logo {
     }
   }
 .footer-h3 {
+    margin-block: 1em; /* titres en h2 (ordre des titres), mêmes marges que les anciens h3 */
     color: orange;
     font-size: var(--fs-h4);
 }
@@ -54,15 +55,12 @@ footer .logo {
     flex-direction: column;
     align-items: start;
     justify-content: start;
-    a {
-        margin: 15px;
-    }
-    a:nth-of-type(1) {
-        margin: 0;
-    }
     ul {
         margin: 0;
-        padding: 0;
+        padding: 0 0 25px;
+    }
+    li + li {
+        margin-top: 25.4px; /* même espacement qu'avant la correction des listes */
     }
 }
 @media (max-width: 762px) {
@@ -72,14 +70,11 @@ footer .logo {
   }
 .f-collection {
     ul {
-        padding: 0;
+        padding: 0 0 25px;
         margin: 0;
     }
-    a {
-        margin: 15px ;
-    }
-    a:nth-of-type(1) {
-        margin: 0;
+    li + li {
+        margin-top: 25.4px; /* même espacement qu'avant la correction des listes */
     }
 }
 .f-img-box {

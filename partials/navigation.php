@@ -1,5 +1,6 @@
 
 <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
     <div class="preloader"><div class="preloader-spinner"></div></div>
     <header>
         <div class="top-bar">

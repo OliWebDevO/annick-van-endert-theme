@@ -25,9 +25,9 @@
                     </div>
                 </div>
                 <div class="s1-txt wow animate__fadeInUp" data-wow-delay="0.3s">
-                    <h3 class="h3">
+                    <div class="h3">
                     <?php the_title(); ?>
-                    </h3>
+                    </div>
                     <h2 class="h2">
                     <?php the_field('sous_titre');?>
                     </h2>

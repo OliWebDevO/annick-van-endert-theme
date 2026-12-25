@@ -7,6 +7,7 @@
             <h1>Galerie</h1>
         </div>
     </header>
+    <main id="main">
 
     <!-- Start of page -->
 

@@ -9,15 +9,19 @@
                         ));?>
                 <?php while ( $loop->have_posts() ) : $loop->the_post(); ?>
                 <!-- Ce qui doit être "bouclé" -->
-                <a href="<?php bloginfo("url")?>/gallery">
+                <?php // Toute la carte mène à la galerie, filtrée sur le genre de la carte (Toiles → ?filtre=toile)
+                $ave_genres = array( 'toiles' => 'toile', 'dessins' => 'dessin', 'sculptures' => 'sculpture', 'divers' => 'divers' );
+                $ave_genre  = $ave_genres[ sanitize_title( get_the_title() ) ] ?? '';
+                $ave_url    = home_url( '/gallery/' ) . ( $ave_genre ? '?filtre=' . $ave_genre : '' ); ?>
+                <a href="<?php echo esc_url( $ave_url ); ?>" aria-label="<?php echo esc_attr( 'Voir la galerie : ' . get_the_title() ); ?>">
                     <div class="two-img-box wow animate__fadeInUp" data-wow-delay="<?php the_field('animation_delay');?>">
                         <?php the_post_thumbnail();?>
                         <div class="two-text">
                             <div class="two-title">
-                                <a href=""><?php the_title(); ?></a>
+                                <span><?php the_title(); ?></span>
                             </div>
                             <div class="two-fade">
-                                <a href="<?php bloginfo("url")?>/gallery" aria-label="Voir la galerie"><?php ave_icon( 'paintbrush' ); ?></a>
+                                <span><?php ave_icon( 'paintbrush' ); ?></span>
                             </div>
                         </div>
                     </div>

@@ -8,6 +8,7 @@
         </div>
 
     </header>
+    <main id="main">
     <!-- Start of page -->
 
     <div class="wrapper">
@@ -30,9 +31,9 @@
                     </div>
                 </div>
                 <div class="s1-txt wow animate__fadeInRight" data-wow-delay="0.3s">
-                    <h3 class="h3">
+                    <div class="h3">
                     <?php the_field('sous_titre');?>
-                    </h3>
+                    </div>
                     <h2 class="h2">
                     <?php the_title(); ?>
                     </h2>
@@ -65,9 +66,9 @@
                     </div>
                 </div>
                 <div class="s1-txt s2 wow animate__fadeInLeft" data-wow-delay="0.3s">
-                    <h3 class="h3">
+                    <div class="h3">
                     <?php the_field('sous_titre');?>
-                    </h3>
+                    </div>
                     <h2 class="h2">
                     <?php the_title(); ?>
                     </h2>

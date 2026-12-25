@@ -1,3 +1,4 @@
+    </main>
 <div class="parrallax">
         <div class="parrallax-img"></div>
     </div>
@@ -16,7 +17,7 @@
                 <!-- Ce qui doit être "bouclé" -->
               	<div class="f-c">
                   <img src="<?php bloginfo("template_url")?>/img/LogoAnnickOrange.png" alt="logo" class="logo">
-                  <h3 class="footer-h3">Annick Van Endert</h3>
+                  <h2 class="footer-h3">Annick Van Endert</h2>
                   <p><?php ave_icon( 'location-dot' ); ?><?php the_field('adresse');?></p>
                   <!-- <p><i class="fa fa-phone-alt me-3"></i><?php the_field('telephone');?></p> -->
                   <p><?php ave_icon( 'envelope' ); ?><?php the_field('mail');?></p>
@@ -34,41 +35,25 @@
                 <!-- Loop PHP Fin-->
             </div>
             <div class="f-menu">
-                <h3 class="footer-h3">Menu</h3>
+                <h2 class="footer-h3">Menu</h2>
                 <ul>
-                    <a class="link" href="<?php bloginfo("url")?>">
-                        <li>Accueil</li>
-                    </a>
-                    <a class="link" href="<?php bloginfo("url")?>/about">
-                        <li>A propos</li>
-                    </a>
-                    <a class="link" href="<?php bloginfo("url")?>/gallery">
-                        <li>Gallerie</li>
-                    </a>
-                    <a class="link" href="<?php bloginfo("url")?>/news">
-                        <li>News</li>
-                    </a>
-                    <a class="link" href="<?php bloginfo("url")?>/livredor">
-                        <li>Livre d'or</li>
-                    </a>
-                    <a class="link" href="<?php bloginfo("url")?>/contact">
-                        <li>Contact</li>
-                    </a>
+                    <li><a class="link" href="<?php bloginfo("url")?>">Accueil</a></li>
+                    <li><a class="link" href="<?php bloginfo("url")?>/about">A propos</a></li>
+                    <li><a class="link" href="<?php bloginfo("url")?>/gallery">Galerie</a></li>
+                    <li><a class="link" href="<?php bloginfo("url")?>/news">News</a></li>
+                    <li><a class="link" href="<?php bloginfo("url")?>/livredor">Livre d'or</a></li>
+                    <li><a class="link" href="<?php bloginfo("url")?>/contact">Contact</a></li>
                 </ul>
             </div>
             <div class="f-collection">
-                <h3 class="footer-h3">Collections d'oeuvres</h3>
+                <h2 class="footer-h3">Collections d'oeuvres</h2>
                 <ul>
-                    <a class="link" href="<?php bloginfo("url")?>/gallery">
-                        <li>Annick</li>
-                    </a>
-                    <a class="link" href="<?php bloginfo("url")?>/galleryartsenic">
-                        <li>Artsenic</li>
-                    </a>
+                    <li><a class="link" href="<?php bloginfo("url")?>/gallery">Annick</a></li>
+                    <li><a class="link" href="<?php bloginfo("url")?>/galleryartsenic">Artsenic</a></li>
                 </ul>
             </div>
             <div class="f-gallery">
-                <h3 class="footer-h3">Galerie Photo</h3>
+                <h2 class="footer-h3">Galerie Photo</h2>
                 <div class="f-img-box">
                     <a href="<?php bloginfo("url")?>/gallery"><img src="<?php bloginfo("template_url")?>/img/footer/motard1.webp" width="80" height="100" loading="lazy" decoding="async" alt="Œuvre d'Annick Van Endert, voir la galerie"></a>
                     <a href="<?php bloginfo("url")?>/gallery"><img src="<?php bloginfo("template_url")?>/img/footer/art1.webp" width="80" height="100" loading="lazy" decoding="async" alt="Œuvre d'Annick Van Endert, voir la galerie"></a>

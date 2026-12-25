@@ -124,8 +124,13 @@ section {
     margin: 50px auto;
 }
 .h3{
+    /* Rendu d'un h3, quel que soit l'élément (étiquette « // A propos » en div, titre du livre d'or en h2) */
+    margin-top: 1em;
     color: orange;
     font-family: "Cormorant Garamond", serif;
+    font-size: var(--fs-h3);
+    font-weight: bold;
+    line-height: var(--lh-heading);
     margin-bottom: 15px;
 }
 .h2 {
@@ -257,4 +262,24 @@ section {
     width: 1em;
     height: 1em;
     vertical-align: -0.125em;
+}
+
+/* Lien d'évitement : invisible, apparaît au premier Tab pour sauter au contenu principal */
+.skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 100000;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    background: #130d05;
+    color: white;
+    font-family: "Jost", sans-serif;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid white;
+    outline-offset: 2px;
 }

@@ -7,6 +7,7 @@
             <h1>Contact</h1>
         </div>
     </header>
+    <main id="main">
 
     <!-- Start of page -->
 
@@ -34,7 +35,7 @@
         <div class="wrapper">
             <div class="contact-box wow animate__fadeInUp" data-wow-delay="0.1s">
                 <div class="contact-title">
-                    <h3>Contactez moi</h3>
+                    <h2>Contactez moi</h2>
                 </div>
                 <div class="contact-form">
                     <form id="contact-form" class="form-info">

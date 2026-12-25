@@ -7,6 +7,7 @@
             <h2>News</h2>
         </div>
     </header>
+    <main id="main">
 
     <!-- Start of page -->
 
@@ -19,7 +20,7 @@
                             <!-- News Post -->
                             <div class="news_post">
                                 <div class="news_post_image">
-                                    <img src="<?php the_post_thumbnail_url(); ?>" alt="">
+                                    <img src="<?php the_post_thumbnail_url(); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
                                 </div>
                                 <div class="news_post_top">
                                     <div class="news_post_date_container">
@@ -33,7 +34,7 @@
                                             <a href="<?php the_permalink()?>"><h1><?php the_title(); ?></h1></a>
                                         </div>
                                         <div class="news_post_meta">
-                                            <span class="news_post_author"><a href="#"><?php the_category(' | ') ; ?></a></span>
+                                            <span class="news_post_author"><?php the_category(' | ') ; ?></span>
                                             <!-- <span>|</span>
                                             <span class="news_post_comments"><a href="#">3 Comments</a></span> -->
                                         </div>
@@ -104,14 +105,14 @@
                                     <!-- Latest Post -->
                                     <div class="latest_post">
                                         <div class="latest_post_image">
-                                            <img class="latest_post_image" src="<?php the_post_thumbnail_url(); ?>">
+                                            <img class="latest_post_image" src="<?php the_post_thumbnail_url(); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
                                         </div>
                                         <div class="latest_post_title">
                                             <a href="<?php the_permalink()?>"><?php the_title(); ?></a>
                                         </div>
                                         <div class="latest_post_meta">
                                             <span class="latest_post_author">
-                                                <a href="#"><?php the_category(' | ') ; ?></a>
+                                                <?php the_category(' | ') ; ?>
                                             </span>
                                         </div>
                                     </div>
@@ -145,14 +146,14 @@
                                     <!-- Latest Post -->
                                     <div class="latest_post">
                                         <div class="latest_post_image">
-                                            <a href="<?php the_permalink()?>"><img class="latest_post_image" src="<?php the_post_thumbnail_url(); ?>"></a>
+                                            <a href="<?php the_permalink()?>"><img class="latest_post_image" src="<?php the_post_thumbnail_url(); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>"></a>
                                         </div>
                                         <div class="latest_post_title">
                                             <a href="<?php the_permalink()?>"><?php the_title(); ?></a>
                                         </div>
                                         <div class="latest_post_meta">
                                             <span class="latest_post_author">
-                                                <a href="#"><?php the_category(' | ') ; ?></a>
+                                                <?php the_category(' | ') ; ?>
                                             </span>
                                         </div>
                                     </div>

@@ -204,19 +204,12 @@
         object-position: center;
         border-radius: var(--radius) var(--radius) 0 0;
     }
-    &:hover img {
-            opacity:0.9;
-    }
     .two-text {
         border-radius: 0 0 var(--radius) var(--radius);
-        a {
+        span {
             font-family: "Jost", sans-serif;
             color: black;
             transition: ease-in-out .5s;
-            &:hover{
-                color: orange;
-                transition: ease-in-out .5s;
-            }
         }
     }
 }
@@ -241,13 +234,10 @@
     background-color: rgba(255, 166, 0, 0.065);
     transition: .5s;
     border-radius: 0 0 var(--radius) var(--radius);
-    a {
+    span {
         line-height: 25px;
 
     }
-}
-.two-img-box:hover .two-title {
-    top: -100px;
 }
 
 .two-img-box .two-fade {
@@ -266,15 +256,27 @@
         font-size: 20px;
         color: white;
         transition: .3s;
-        &:hover {
-            color: black;
-            transition: .3s;
-        }
     }
 }
 
-.two-img-box:hover .two-fade {
-    top: 0;
+/* Survol des cartes (titre qui monte, pinceau orange) : seulement avec une souris.
+   Au doigt, un toucher mène directement à la galerie filtrée. */
+@media (hover: hover) {
+    .two-img-box:hover img {
+        opacity: 0.9;
+    }
+    .two-img-box .two-text span:hover {
+        color: orange;
+    }
+    .two-img-box:hover .two-title {
+        top: -100px;
+    }
+    .two-img-box .two-fade i:hover {
+        color: black;
+    }
+    .two-img-box:hover .two-fade {
+        top: 0;
+    }
 }
 @media (max-width: 1050px) {
     .two {
