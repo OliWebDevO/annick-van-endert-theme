@@ -35,7 +35,15 @@
                 <!-- Ce qui doit être "bouclé" -->
               	<div class='gal-cont-img filtr-item' data-filter="<?php the_field('type_doeuvre');?>">
                 	<a href="<?php the_post_thumbnail_url(); ?>">
-                      <img class="filtr-item" data-filter="<?php the_field('type_doeuvre');?>" src="<?php the_post_thumbnail_url(); ?>" alt="">
+                      <?php // Image allégée (WebP/taille adaptée via srcset), différée sauf les 4 premières
+                      echo wp_get_attachment_image( get_post_thumbnail_id(), 'medium_large', false, array(
+                          'class'       => 'filtr-item',
+                          'data-filter' => get_field( 'type_doeuvre' ),
+                          'alt'         => get_the_title(),
+                          'sizes'       => '(max-width: 500px) 80vw, (max-width: 700px) 40vw, (max-width: 900px) 27vw, (max-width: 1400px) 20vw, 16vw',
+                          'loading'     => $loop->current_post < 4 ? 'eager' : 'lazy',
+                          'decoding'    => 'async',
+                      ) ); ?>
                       <div class='gal-titre'><?php the_excerpt(); ?></div>
                   	</a>
               	</div>

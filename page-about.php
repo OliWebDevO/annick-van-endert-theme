@@ -36,9 +36,9 @@
                     <h2 class="h2">
                     <?php the_title(); ?>
                     </h2>
-                    <p class="paragraph">
+                    <div class="paragraph">
                     <?php the_excerpt(); ?>
-                    </p>
+                    </div>
                 </div>
             </div>
             <?php endwhile;
@@ -71,9 +71,9 @@
                     <h2 class="h2">
                     <?php the_title(); ?>
                     </h2>
-                    <p class="paragraph">
+                    <div class="paragraph">
                     <?php the_excerpt(); ?>
-                    </p>
+                    </div>
                 </div>
                 <div class="about-desktop" >
                     <div class="grid-imgs">

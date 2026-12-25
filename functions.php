@@ -14,3 +14,10 @@ function remove_width_attribute( $html ) {
    $html = preg_replace( '/(width|height)="\d*"\s/', "", $html );
    return $html;
 }
+
+// Générer les tailles réduites des images JPEG/PNG en WebP (plus légères). L'original reste intact.
+add_filter( 'image_editor_output_format', function ( $formats ) {
+   $formats['image/jpeg'] = 'image/webp';
+   $formats['image/png']  = 'image/webp';
+   return $formats;
+} );

@@ -31,9 +31,9 @@
                     <h2 class="h2">
                     <?php the_field('sous_titre');?>
                     </h2>
-                    <p class="paragraph">
+                    <div class="paragraph">
                     <?php the_excerpt(); ?>
-                    </p>
+                    </div>
                     <button class="btn-1">
                         <a href="<?php bloginfo("url")?>/news">En savoir plus</a>
                     </button>

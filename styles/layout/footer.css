@@ -19,7 +19,8 @@ footer .logo {
 }
 @media (max-width: 570px) {
     .f-wrapper {
-      justify-content: center;
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 .footer-h3 {

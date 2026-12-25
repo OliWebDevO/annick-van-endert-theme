@@ -139,6 +139,7 @@
         }
     }
     @media (max-width: 1050px) {
+      margin-top: 30px;
       .parrallax-img {
         background-attachment: scroll;
       }

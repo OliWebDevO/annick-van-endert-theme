@@ -60,14 +60,22 @@
     .about-box {
         flex-direction: column;
         align-items: center;
-        margin-bottom: 80px;
+        justify-content: flex-start;
+        gap: 40px;
+        height: auto;
+        margin-top: 30px;
+        margin-bottom: 0;
+        .s1-txt {
+            margin: 0;
+        }
     }
     .grid-imgs {
         display: grid;
-        grid-template-columns: repeat(2, 40vw);
+        grid-template-columns: repeat(2, 1fr);
         gap: 8px;
+        width: 80vw;
         img {
-            width: 80vw;
+            width: 100%;
         }
         .grid-img-1 {
             height: 200px;
@@ -83,6 +91,11 @@
 
 .artscenic-about{
     margin-top: 0;
+}
+@media (max-width: 1050px) {
+    .artscenic-about {
+        margin-top: 80px;
+    }
 }
 @media (min-width: 600px) {
     .about-mobile {

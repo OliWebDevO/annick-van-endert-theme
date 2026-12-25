@@ -131,7 +131,7 @@ window.addEventListener('hashchange', scrollToAboutSection);
 
 let container2 = document.querySelector('.gallery-btns2');
 
-container2.addEventListener('click', (event)=> {
+if (container2) container2.addEventListener('click', (event)=> {
   
 // On check si on est bien sur un bouton
 if (event.target.classList.contains('gal')) {

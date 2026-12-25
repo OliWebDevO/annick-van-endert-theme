@@ -8,7 +8,7 @@
   [![Live Website](https://img.shields.io/badge/Live%20Website-annickvanendert.com-orange?style=for-the-badge&logo=firefox)](https://annickvanendert.com)
   [![WordPress](https://img.shields.io/badge/WordPress-Custom%20Theme-21759B?style=for-the-badge&logo=wordpress)](https://wordpress.org/)
   [![PHP](https://img.shields.io/badge/PHP-8.0+-777BB4?style=for-the-badge&logo=php)](https://php.net/)
-  [![SCSS](https://img.shields.io/badge/SCSS-Architecture-CF649A?style=for-the-badge&logo=sass)](https://sass-lang.com/)
+  [![CSS3](https://img.shields.io/badge/CSS3-Modular-1572B6?style=for-the-badge&logo=css3)](https://developer.mozilla.org/en-US/docs/Web/CSS)
   [![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 </div>
 
@@ -39,7 +39,7 @@ Built with vanilla JavaScript and modern CSS techniques, this theme demonstrates
 
 | Backend | Frontend | Styling | Animation | Plugins |
 |---------|----------|---------|-----------|---------|
-| ![WordPress](https://img.shields.io/badge/WordPress-21759B?style=flat&logo=wordpress&logoColor=white) | ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) | ![SCSS](https://img.shields.io/badge/SCSS-CF649A?style=flat&logo=sass&logoColor=white) | ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white) | ![Google Fonts](https://img.shields.io/badge/Google_Fonts-4285F4?style=flat&logo=google&logoColor=white) |
+| ![WordPress](https://img.shields.io/badge/WordPress-21759B?style=flat&logo=wordpress&logoColor=white) | ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) | ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white) | ![Google Fonts](https://img.shields.io/badge/Google_Fonts-4285F4?style=flat&logo=google&logoColor=white) |
 | PHP 8.0+ | Vanilla JS | CSS3 | WOW.js | Lenis.js |
 | Custom Post Types | ES6+ Features | Grid/Flexbox | CSS Transitions | SimpleLightbox |
 
@@ -49,7 +49,7 @@ Built with vanilla JavaScript and modern CSS techniques, this theme demonstrates
 
 - **[WordPress](https://wordpress.org/)** - CMS with custom theme development
 - **[PHP](https://php.net/)** - Server-side scripting and WordPress functions
-- **[SCSS](https://sass-lang.com/)** - CSS preprocessor with modular architecture
+- **CSS** - Plain modular CSS files (native nesting), no build step
 - **[Vanilla JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)** - Modern ES6+ features without frameworks
 
 ### JavaScript Plugins
@@ -79,9 +79,8 @@ annick-van-endert-theme/
 │   ├── about.php             # About section
 │   ├── news.php              # News section
 │   └── artsenic.php          # Artsenic section
-├── 📁 styles/                # SCSS Architecture
-│   ├── styles.scss           # Main SCSS file
-│   ├── styles.min.css        # Compiled CSS
+├── 📁 styles/                # Modular CSS (no build step)
+│   ├── styles.css            # Entry file loaded by the theme (@imports the files below)
 │   ├── abstract/             # Variables & mixins
 │   ├── base/                 # Base styles & typography
 │   ├── layout/               # Layout components
@@ -174,11 +173,8 @@ burger.forEach(element => {
 
 ### Development Setup
 
-1. **SCSS Compilation**
-   ```bash
-   # Watch SCSS files for changes
-   sass --watch styles/styles.scss:styles/styles.min.css --style compressed
-   ```
+1. **Styles**
+   Edit the `.css` files in `styles/` directly — `styles/styles.css` imports them. No compilation needed.
 
 2. **Local Development**
    ```bash
@@ -194,8 +190,8 @@ burger.forEach(element => {
 3. Configure animation delays using ACF fields
 
 ### Modifying Animations
-```scss
-// styles/pages/_home.scss
+```css
+/* styles/pages/gallery.css */
 .gallery-item {
   transition: transform 0.3s ease, opacity 0.3s ease;
   
@@ -207,11 +203,8 @@ burger.forEach(element => {
 ```
 
 ### Custom Color Scheme
-```scss
-// styles/abstract/_variables.scss
-$primary-color: #ff6b35;    // Orange accent
-$secondary-color: #2c3e50;  // Dark blue
-$text-color: #333;          // Dark text
+```css
+/* styles/abstract/variables.css — CSS custom properties (font sizes, line heights…) */
 ```
 
 ## 📧 Contact & Support
