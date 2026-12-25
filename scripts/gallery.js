@@ -126,6 +126,8 @@
         captionType: 'data',
         captionsData: 'caption',
         overlayOpacity: 1,
+        // Smartphone : transitions plus vives (le desktop garde les vitesses par défaut, 250/300 ms)
+        ...(!window.matchMedia('(min-width: 768px)').matches && { animationSpeed: 120, fadeSpeed: 150 }),
         scaleImageToRatio: true, // les petites photos remplissent la hauteur comme les autres
       })
     : null;

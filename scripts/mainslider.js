@@ -129,3 +129,130 @@ backToTop.addEventListener('click', ()=>{
 
 
 
+
+
+/* Cartes de genre (Toiles, Dessins…) sur mobile/tablette (≤ 1050px) : cube 3D en 4 tranches,
+   comme la discographie du site de Félix Zurstrassen (« Swiper 3D Slicer »). Le premier cube
+   prend le glissement, les flèches et les points ; les 3 autres le suivent avec un retard
+   croissant. Un toucher sur le cube ouvre la galerie filtrée de la carte affichée.
+   Construit sous 1051px, détruit au-delà (les 4 cartes côte à côte reprennent). */
+;(() => { // « ; » : la ligne précédente du fichier n'en a pas
+  const cardsEl = document.querySelector('[data-genre-cards]');
+  if (!cardsEl || !window.Swiper) return;
+
+  const small = window.matchMedia('(max-width: 1050px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const cards = [...cardsEl.querySelectorAll(':scope > a')];
+  const SLICES = 4;
+  const OFFSET_RATIO = 1.5;
+  let parts = null;
+  let swipers = [];
+
+  const show = (index) => {
+    cards.forEach((card, i) => {
+      card.classList.toggle('is-current', i === index);
+      card.inert = i !== index;
+    });
+  };
+
+  const arrow = (side, label, glyph) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `ave-slicer__arrow ave-slicer__arrow--${side}`;
+    button.setAttribute('aria-label', label);
+    button.textContent = glyph;
+    return button;
+  };
+
+  const build = () => {
+    const slicer = document.createElement('div');
+    slicer.className = 'ave-slicer';
+    slicer.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < SLICES; i += 1) {
+      const el = document.createElement('div');
+      el.className = 'swiper';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'swiper-wrapper';
+      cards.forEach((card) => {
+        const cover = card.querySelector('img');
+        const slide = document.createElement('div');
+        slide.className = 'swiper-slide';
+        const img = document.createElement('img');
+        img.className = 'ave-slicer__img';
+        // La plus grande version du srcset : le cube occupe toute la largeur du téléphone
+        const best = (cover.getAttribute('srcset') || '').split(',')
+          .map((c) => c.trim().split(/\s+/))
+          .sort((a, b) => parseInt(b[1], 10) - parseInt(a[1], 10))[0];
+        img.src = best && best[0] ? best[0] : cover.src;
+        img.alt = '';
+        img.decoding = 'async';
+        img.draggable = false;
+        slide.append(img);
+        wrapper.append(slide);
+      });
+      el.append(wrapper);
+      slicer.append(el);
+    }
+
+    const controls = document.createElement('div');
+    controls.className = 'ave-slicer__controls';
+    const prev = arrow('prev', 'Section précédente', '‹');
+    const next = arrow('next', 'Section suivante', '›');
+    const dots = document.createElement('div');
+    dots.className = 'ave-slicer__dots';
+    controls.append(prev, dots, next);
+
+    cardsEl.prepend(slicer);
+    cardsEl.append(controls);
+    cardsEl.classList.add('two--slicer');
+    parts = { slicer, controls };
+
+    swipers = [...slicer.children].map((el, i) => new window.Swiper(el, {
+      effect: 'cube',
+      cubeEffect: { shadow: false, slideShadows: true },
+      speed: reduced.matches ? 0 : 600,
+      grabCursor: i === 0,
+      allowTouchMove: i === 0,
+      touchEventsTarget: 'container',
+      ...(i === 0 && {
+        navigation: { prevEl: prev, nextEl: next },
+        pagination: { el: dots, clickable: true },
+        a11y: { paginationBulletMessage: 'Afficher la section {{index}}' },
+      }),
+    }));
+
+    const [primary, ...followers] = swipers;
+    const perSlide = 1 / (cards.length - 1);
+    primary.on('progress', (_, progress) => {
+      followers.forEach((follower, n) => {
+        const start = Math.min(Math.floor(progress / perSlide), cards.length - 1) * perSlide;
+        const t = Math.max(0, progress - start) / perSlide;
+        follower.setProgress(start + t ** (OFFSET_RATIO * (n + 1)) * perSlide);
+      });
+    });
+    primary.on('setTransition', (_, duration) => followers.forEach((f) => f.setTransition(duration)));
+    primary.on('slideChange', () => show(primary.activeIndex));
+    primary.on('tap', () => { window.location.href = cards[primary.activeIndex].href; });
+    show(primary.activeIndex);
+  };
+
+  const destroy = () => {
+    swipers.forEach((swiper) => swiper.destroy(true, true));
+    swipers = [];
+    parts?.slicer.remove();
+    parts?.controls.remove();
+    parts = null;
+    cardsEl.classList.remove('two--slicer');
+    cards.forEach((card) => {
+      card.classList.remove('is-current');
+      card.inert = false;
+    });
+  };
+
+  const sync = () => {
+    if (small.matches && !parts) build();
+    else if (!small.matches && parts) destroy();
+  };
+  small.addEventListener('change', sync);
+  sync();
+})();

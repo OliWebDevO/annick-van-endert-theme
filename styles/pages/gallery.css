@@ -185,6 +185,7 @@
     overflow: hidden;
     aspect-ratio: var(--ratio);
     border-radius: var(--radius);
+    box-shadow: var(--shadow);
     background: #f4efe6;
 }
 

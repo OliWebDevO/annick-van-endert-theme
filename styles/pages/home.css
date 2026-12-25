@@ -22,6 +22,7 @@
     position :relative;
     img {
         border-radius: var(--radius);
+        box-shadow: var(--shadow);
     }
 }
 @media (max-width: 1050px) {
@@ -103,6 +104,7 @@
     height: 37.5%;
     background-color: rgba(255, 166, 0, 0.876);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
 }
 .s1-form2{
     position: absolute;
@@ -113,6 +115,7 @@
     height: 43.7%;
     background-color: rgba(255, 166, 0, 0.226);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
 }
 .s1-form3{
     position: absolute;
@@ -123,6 +126,7 @@
     height: 38%;
     background-color: rgba(255, 166, 0, 0.876);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
 }
 .s1-form4{
     position: absolute;
@@ -133,6 +137,7 @@
     height: 43.7%;
     background-color: rgba(255, 166, 0, 0.226);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
 }
 
 /* Mobile/tablette : composition carré orange + 2 photos, mêmes proportions que le desktop.
@@ -197,7 +202,10 @@
 
 .two-img-box {
     cursor: pointer;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow); /* la carte entière (photo + bande) */
     img {
+        display: block; /* pas d'espace entre la toile et la bande */
         height: 35vh;
         width: 15vw;
         object-fit: cover;
@@ -231,8 +239,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    background-color: rgba(255, 166, 0, 0.065);
-    transition: .5s;
+    background-color: rgba(255, 166, 0, 0.226); /* même orange clair que le carré sous les compositions */
     border-radius: 0 0 var(--radius) var(--radius);
     span {
         line-height: 25px;
@@ -250,18 +257,30 @@
     align-items: center;
     justify-content: center;
     background: orange;
-    transition: .5s;
 
     i {
         font-size: 20px;
         color: white;
-        transition: .3s;
     }
 }
 
 /* Survol des cartes (titre qui monte, pinceau orange) : seulement avec une souris.
    Au doigt, un toucher mène directement à la galerie filtrée. */
 @media (hover: hover) {
+    /* Mouvement fluide : une seule courbe douce pour la photo, la bande et l'icône */
+    @media (prefers-reduced-motion: no-preference) {
+        .two-img-box img {
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .two-img-box .two-title,
+        .two-img-box .two-fade {
+            transition: top 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .two-img-box .two-text span,
+        .two-img-box .two-fade i {
+            transition: color 0.4s ease;
+        }
+    }
     .two-img-box:hover img {
         opacity: 0.9;
     }
@@ -278,17 +297,186 @@
         top: 0;
     }
 }
-@media (max-width: 1050px) {
+/* Mobile/tablette (≤ 1050px) : titre sur un fondu noir, comme les vignettes de la galerie.
+   Sans JavaScript : les 4 cartes l'une sous l'autre. Avec : cube 3D (.two--slicer, plus bas). */
+@media not all and (min-width: 1051px) {
     .two {
-     flex-direction: column;
-     height: auto;
-     margin-left: 0;
+        flex-direction: column;
+        gap: 1.5rem;
+        max-width: 26rem;
+        height: auto;
+        margin: 0 auto;
+    }
+    .two > a {
+        display: block;
+        width: 100%;
     }
     .two-img-box {
-        margin-top: 40px;
+        position: relative;
         img {
-            height: 50vh;
-            width: 80vw;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5;
+            border-radius: var(--radius);
         }
     }
-  }
+    .two-img-box .two-text {
+        position: absolute;
+        inset: auto 0 0;
+        height: auto;
+        padding: 4rem 1.5rem 1.25rem;
+        background: linear-gradient(to top, rgba(19, 13, 5, 0.85), rgba(19, 13, 5, 0));
+    }
+    .two-img-box .two-title {
+        position: static;
+        display: block;
+        text-align: left;
+        background: none;
+    }
+    .two .two-img-box .two-title span {
+        color: white;
+        font-family: "Cormorant Garamond", serif;
+        font-size: var(--fs-h3);
+        font-weight: 600;
+        line-height: 1.15;
+    }
+    .two-img-box .two-fade {
+        display: none;
+    }
+
+    /* Cube 3D (« 3D slicer » comme la discographie de Félix Zurstrassen), construit par
+       scripts/mainslider.js : 4 cubes, un par quart horizontal de l'image ; le premier prend
+       le glissement, les autres suivent avec un léger retard. Les cartes restent dans la même
+       case de grille : seule la carte affichée est visible (son titre sur le fondu). */
+    .two.two--slicer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    .two--slicer > * {
+        grid-area: 1 / 1;
+    }
+    .two--slicer > .ave-slicer__controls {
+        grid-area: 2 / 1;
+    }
+    .two--slicer > a {
+        position: relative;
+        z-index: 1;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none; /* le glissement et le toucher vont au cube, qui ouvre la galerie */
+    }
+    .two--slicer > a.is-current {
+        opacity: 1;
+        visibility: visible;
+    }
+    .two--slicer .two-img-box {
+        box-shadow: none; /* l'ombre est portée par le cube */
+    }
+    .two--slicer .two-img-box img {
+        opacity: 0; /* l'image visible est celle du cube ; celle-ci garde la place */
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .two--slicer > a {
+            transition: opacity 0.4s ease, visibility 0.4s;
+        }
+    }
+}
+
+.ave-slicer {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: #130d05; /* pas de jour clair entre les tranches pendant la rotation */
+    perspective: 1200px;
+}
+
+.ave-slicer .swiper {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 25%;
+    perspective: none;
+    transform-style: preserve-3d;
+}
+
+/* Le premier cube couvre toute l'image (zone de glissement), ses faces un quart */
+.ave-slicer .swiper:nth-child(1) { top: 0; height: 100%; }
+.ave-slicer .swiper:nth-child(1) .swiper-wrapper { height: 25%; }
+.ave-slicer .swiper:nth-child(2) { top: 25%; }
+.ave-slicer .swiper:nth-child(3) { top: 50%; }
+.ave-slicer .swiper:nth-child(4) { top: 75%; }
+
+.ave-slicer .swiper:nth-child(n + 2),
+.ave-slicer .swiper:nth-child(n + 2) .swiper-slide {
+    pointer-events: none;
+}
+
+.ave-slicer .swiper-slide {
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.ave-slicer__img {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: 400%;
+    object-fit: cover;
+}
+
+.ave-slicer .swiper:nth-child(1) .ave-slicer__img { top: 0; }
+.ave-slicer .swiper:nth-child(2) .ave-slicer__img { top: -100%; }
+.ave-slicer .swiper:nth-child(3) .ave-slicer__img { top: -200%; }
+.ave-slicer .swiper:nth-child(4) .ave-slicer__img { top: -300%; }
+
+/* Sous le cube : flèche, points, flèche */
+.ave-slicer__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Mêmes flèches que la visionneuse (‹ ›), en noir */
+.ave-slicer__arrow {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #130d05;
+    font-family: Arial, Baskerville, monospace;
+    font-size: 2rem;
+    line-height: 44px;
+    cursor: pointer;
+}
+
+.ave-slicer__arrow:focus-visible,
+.ave-slicer__dots .swiper-pagination-bullet:focus-visible {
+    outline: 3px solid #130d05;
+    outline-offset: 2px;
+}
+
+/* Points : 10px, cibles espacées de 24px (WCAG 2.5.8) */
+.ave-slicer__dots {
+    display: flex;
+    width: auto;
+    --swiper-pagination-color: #130d05;
+    --swiper-pagination-bullet-inactive-color: #130d05;
+    --swiper-pagination-bullet-inactive-opacity: 0.25;
+    --swiper-pagination-bullet-size: 10px;
+    --swiper-pagination-bullet-horizontal-gap: 7px;
+}
+
+.ave-slicer__dots.swiper-pagination-horizontal {
+    position: static;
+    flex: 1; /* points centrés entre les deux flèches */
+    justify-content: center;
+    width: auto;
+}
