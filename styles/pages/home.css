@@ -40,7 +40,7 @@
     align-items: start;
     justify-content: start;
     p {
-        font-family: "Roboto", sans-serif;
+        font-family: "Jost", sans-serif;
         font-size: var(--fs-body);
         line-height: var(--lh-body);
         text-align: justify;
@@ -206,7 +206,7 @@
     .two-text {
         border-radius: 0 0 5px 5px;
         a {
-            font-family: "Roboto", sans-serif;
+            font-family: "Jost", sans-serif;
             color: black;
             transition: ease-in-out .5s;
             &:hover{

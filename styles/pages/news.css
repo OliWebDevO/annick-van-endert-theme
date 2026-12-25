@@ -5,17 +5,17 @@
     h1, h2 {
         margin-top: 0;
         margin-bottom: 0.83em; /* marge par défaut d'un h2, pour que le titre h1 des news reste identique */
-        font-family: "Playfair Display", serif;
+        font-family: "Cormorant Garamond", serif;
         font-size: var(--fs-h2);
         color: orange;
     }
     h3 {
-        font-family: "Playfair Display", serif;
+        font-family: "Cormorant Garamond", serif;
         font-size: var(--fs-h4);
         color: orange;
     }
     span {
-        font-family: "Playfair Display", serif;
+        font-family: "Cormorant Garamond", serif;
     }
 
 }
@@ -49,7 +49,7 @@
             margin-bottom: 10px;
         }
        a {
-        font-family: "Roboto", sans-serif;
+        font-family: "Jost", sans-serif;
         font-weight:400;
         color: black;
         transition: ease-in-out .3s;
@@ -85,7 +85,7 @@
     margin-right: 3vw;
     padding: 10px 20px;
     border-radius: 8px;
-    font-family: "Roboto", sans-serif;
+    font-family: "Jost", sans-serif;
     color: white;
     text-align: center;
 }
@@ -93,7 +93,7 @@
     margin: 50px 0;
     text-align: justify;
     line-height: 1.8;
-    font-family: "Roboto", sans-serif;
+    font-family: "Jost", sans-serif;
 }
 
 .news_post_button{
@@ -118,14 +118,14 @@
 .latest_post_title {
     margin-bottom: 5px;
     a {
-        font-family: "Playfair Display", serif;
+        font-family: "Cormorant Garamond", serif;
         font-size: var(--fs-h5);
     }
 }
 .latest_post_meta {
    margin-bottom: 30px;
     a {
-        font-family: "Roboto", sans-serif;
+        font-family: "Jost", sans-serif;
         font-size: var(--fs-small);
     }
 }

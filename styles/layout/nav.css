@@ -130,7 +130,7 @@ nav {
                 }
                 a {
                     color: rgba(255, 255, 255, 0.85);
-                    font-family: "Roboto", sans-serif;
+                    font-family: "Jost", sans-serif;
                     font-size: 0.9rem;
                     transition: color .2s ease;
                     white-space: nowrap;
@@ -209,7 +209,7 @@ nav {
                 }
                 a {
                     color: rgba(255, 255, 255, 0.7);
-                    font-family: "Roboto", sans-serif;
+                    font-family: "Jost", sans-serif;
                     font-size: var(--fs-h5);
                     transition: color .2s ease;
                     &:hover {
@@ -268,7 +268,7 @@ nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: "Playfair Display", serif;
+    font-family: "Cormorant Garamond", serif;
     color: orange;
     padding-left: 50px;
     font-size: var(--fs-h5);
@@ -279,7 +279,7 @@ nav {
         object-position: center;
     }
     a {
-        font-family: "Playfair Display", serif;
+        font-family: "Cormorant Garamond", serif;
     color: orange;
     padding-left: 50px;
     font-size: var(--fs-h5);
@@ -327,7 +327,7 @@ nav {
 }
 .n-me a{
 color: white;
-font-family: "Roboto", sans-serif;
+font-family: "Jost", sans-serif;
 transition: ease-in-out .5s;
 &:hover{
     color: orange;
@@ -336,7 +336,7 @@ transition: ease-in-out .5s;
 }
 .n-mail a{
 color: white;
-font-family: "Roboto", sans-serif;
+font-family: "Jost", sans-serif;
 transition: ease-in-out .5s;
 &:hover{
     color: orange;

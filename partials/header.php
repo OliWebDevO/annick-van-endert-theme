@@ -14,11 +14,9 @@
       .preloader-spinner{width:40px;height:40px;border:3px solid rgba(255,166,0,.2);border-top-color:orange;border-radius:50%;animation:spin .8s linear infinite}
       @keyframes spin{to{transform:rotate(360deg)}}
     </style>
-      <!-- Google Web Fonts -->
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-      <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"> 
+      <!-- Polices hébergées sur le serveur (styles/base/fonts.css) : préchargées pour un affichage rapide -->
+      <link rel="preload" href="<?php echo esc_url( get_template_directory_uri() . '/fonts/cormorant-garamond-latin.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
+      <link rel="preload" href="<?php echo esc_url( get_template_directory_uri() . '/fonts/jost-latin.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
       <!-- Fav Icon -->
       <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
       <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">

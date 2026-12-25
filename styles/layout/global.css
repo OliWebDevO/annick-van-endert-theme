@@ -31,7 +31,7 @@ body {
 }
 a:not(.slidera) {
     text-decoration: none;
-    font-family: "Roboto", sans-serif;
+    font-family: "Jost", sans-serif;
 }
 .link {
         color: white;
@@ -122,13 +122,13 @@ section {
 }
 .h3{
     color: orange;
-    font-family: "Playfair Display", serif;
+    font-family: "Cormorant Garamond", serif;
     margin-bottom: 15px;
 }
 .h2 {
     color: black;
-    font-family: "Playfair Display", serif;
-    font-size: var(--fs-h4);
+    font-family: "Cormorant Garamond", serif;
+    font-size: var(--fs-h3); /* Cormorant paraît plus petite que Playfair à taille égale */
     margin-top: 15px;
 }
 @media (min-width: 1051px) {
@@ -150,13 +150,13 @@ section {
     }
 }
 .paragraph-big {
-    font-family: "Roboto", sans-serif;
+    font-family: "Jost", sans-serif;
     font-size: var(--fs-h5);
     line-height: var(--lh-body);
     text-align: justify;
 }
 .paragraph {
-    font-family: "Roboto", sans-serif;
+    font-family: "Jost", sans-serif;
     font-size: var(--fs-body);
     line-height: var(--lh-body);
     text-align: justify;
@@ -175,7 +175,7 @@ section {
     }
     a {
         text-decoration: none;
-        font-family: "Roboto", sans-serif;
+        font-family: "Jost", sans-serif;
         color: white;
     }
 }

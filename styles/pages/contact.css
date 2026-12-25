@@ -19,7 +19,7 @@
     align-items: center;
     h3 {
         color: orange;
-        font-family: "Playfair Display", serif;
+        font-family: "Cormorant Garamond", serif;
         font-size: var(--fs-h2);
     }
 }
@@ -101,7 +101,7 @@
         &:hover {
             background-color: rgba(255, 166, 0, 0.808);
         }
-        font-family: "Roboto", sans-serif;
+        font-family: "Jost", sans-serif;
         font-size: var(--fs-h5);
       }
       @media (max-width: 900px) {
@@ -115,7 +115,7 @@
   #form-status {
     text-align: center;
     margin-top: 16px;
-    font-family: "Roboto", sans-serif;
+    font-family: "Jost", sans-serif;
     font-size: var(--fs-body);
   }
 
