@@ -102,6 +102,7 @@ while ( $ave_query->have_posts() ) :
 							'alt'      => $ave_alt,
 							'sizes'    => $ave_large ? '(min-width: 1280px) 45vw, (min-width: 768px) 62vw, 92vw' : '(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw',
 							'loading'  => $ave_i < 6 ? 'eager' : 'lazy',
+							'fetchpriority' => $ave_i < 2 ? 'high' : 'auto', // premières œuvres visibles
 							'decoding' => 'async',
 						)
 					);

@@ -30,7 +30,7 @@
               <picture>
                   <source media="(min-width: 780px)" srcset="<?php the_post_thumbnail_url(); ?>">
                   <source media="(max-width: 780px)" srcset="<?php the_field('photo_slider_mobile');?>">
-                  <img src="" alt="IfItDoesntMatchAnyMedia">
+                  <img src="<?php the_post_thumbnail_url(); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
               </picture>
             </div>
           </div>

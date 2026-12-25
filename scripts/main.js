@@ -31,7 +31,8 @@ requestAnimationFrame(raf);
 // Wow Plugins start
 new WOW().init();
 
-window.addEventListener('load', () => {
+// Écran de chargement retiré dès que la page est prête, sans attendre toutes les images
+document.addEventListener('DOMContentLoaded', () => {
   const preloader = document.querySelector('.preloader');
   if (preloader) {
     preloader.classList.add('fade-out');

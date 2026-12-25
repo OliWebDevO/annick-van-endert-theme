@@ -28,8 +28,8 @@
                 <?php while ( $loop->have_posts() ) : $loop->the_post(); ?>
                 <!-- Ce qui doit être "bouclé" -->
                 <div class="f-social">
-                    <a class="btn-lg-square text-primary border-end rounded-0" href="<?php the_field('facebook');?>"><i class="fab fa-facebook-f"></i></a>
-                    <a class="btn-lg-square text-primary pe-0" href="<?php the_field('instagram');?>"><i class="fab fa-instagram"></i></a>
+                    <a class="btn-lg-square text-primary border-end rounded-0" href="<?php the_field('facebook');?>" aria-label="Facebook"><?php ave_icon( 'facebook-f' ); ?></a>
+                    <a class="btn-lg-square text-primary pe-0" href="<?php the_field('instagram');?>" aria-label="Instagram"><?php ave_icon( 'instagram' ); ?></a>
                 </div>
                 <?php endwhile;
                 wp_reset_query();
@@ -102,7 +102,7 @@
             </div> -->
             <div class="n-contact">
                 <div class="n-phone flex-shrink-0 btn-lg-square border border-light rounded-circle">
-                    <a href="<?php bloginfo("url")?>/contact"><i class="fa-solid fa-envelope text-primary"></i></a>
+                    <a href="<?php bloginfo("url")?>/contact" aria-label="Me contacter"><?php ave_icon( 'envelope' ); ?></a>
                 </div>
             </div>
         </nav>

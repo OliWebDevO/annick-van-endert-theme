@@ -40,7 +40,8 @@ new WOW().init();
 const sliderEl = document.querySelector('.fashion-slider');
 const fashionSwiper = createFashionSlider(sliderEl);
 
-window.addEventListener('load', () => {
+// Écran de chargement retiré dès que la page est prête, sans attendre toutes les images
+document.addEventListener('DOMContentLoaded', () => {
   const preloader = document.querySelector('.preloader');
   if (preloader) {
     preloader.classList.add('fade-out');

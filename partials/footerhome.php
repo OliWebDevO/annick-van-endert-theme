@@ -1,7 +1,7 @@
 <div class="parrallax">
         <div class="parrallax-img"></div>
     </div>
-    <button class="back-to-top"><i class="bi bi-arrow-up"></i></button>
+    <button class="back-to-top" aria-label="Retour en haut de la page"><?php ave_icon( 'arrow-up' ); ?></button>
     <footer>
         <div class="f-wrapper">
             <div class="f-contact">
@@ -17,13 +17,13 @@
               	<div class="f-c">
                   <img src="<?php bloginfo("template_url")?>/img/LogoAnnickOrange.png" alt="logo" class="logo">
                   <h3 class="footer-h3">Annick Van Endert</h3>
-                  <p><i class="fa fa-map-marker-alt me-3"></i><?php the_field('adresse');?></p>
+                  <p><?php ave_icon( 'location-dot' ); ?><?php the_field('adresse');?></p>
                   <!-- <p><i class="fa fa-phone-alt me-3"></i><?php the_field('telephone');?></p> -->
-                  <p><i class="fa fa-envelope me-3"></i><?php the_field('mail');?></p>
+                  <p><?php ave_icon( 'envelope' ); ?><?php the_field('mail');?></p>
                 </div>
                 <div class="f-social">
-                    <a href="<?php the_field('facebook');?>"><i class="fab fa-facebook-f"></i></a>
-                    <a href="<?php the_field('instagram');?>"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="<?php the_field('facebook');?>" aria-label="Facebook"><?php ave_icon( 'facebook-f' ); ?></a>
+                    <a href="<?php the_field('instagram');?>" aria-label="Instagram"><?php ave_icon( 'instagram' ); ?></a>
                 </div>
               	<div class="f-c">
                   <p><span class='foo-orange'>Design & Conception</span> : <a class='link' href="https://www.olivervdb.com">Oliver Van Droogenbroeck</a></p>
@@ -70,12 +70,12 @@
             <div class="f-gallery">
                 <h3 class="footer-h3">Galerie Photo</h3>
                 <div class="f-img-box">
-                    <a href="<?php bloginfo("url")?>/gallery"><img src=" <?php bloginfo("template_url")?>/img/motard1.jpg" alt=""></a>
-                    <a href="<?php bloginfo("url")?>/gallery"><img src=" <?php bloginfo("template_url")?>/img/art1.jpeg" alt=""></a>
-                    <a href="<?php bloginfo("url")?>/gallery"><img src=" <?php bloginfo("template_url")?>/img/projet1.jpeg" alt=""></a>
-                    <a href="<?php bloginfo("url")?>/gallery"><img src=" <?php bloginfo("template_url")?>/img/projet2.jpeg" alt=""></a>
-                    <a href="<?php bloginfo("url")?>/gallery"><img src=" <?php bloginfo("template_url")?>/img/art2.jpeg" alt=""></a>
-                    <a href="<?php bloginfo("url")?>/gallery"><img src=" <?php bloginfo("template_url")?>/img/gallery4.jpeg" alt=""></a>
+                    <a href="<?php bloginfo("url")?>/gallery"><img src="<?php bloginfo("template_url")?>/img/footer/motard1.webp" width="80" height="100" loading="lazy" decoding="async" alt="Œuvre d'Annick Van Endert, voir la galerie"></a>
+                    <a href="<?php bloginfo("url")?>/gallery"><img src="<?php bloginfo("template_url")?>/img/footer/art1.webp" width="80" height="100" loading="lazy" decoding="async" alt="Œuvre d'Annick Van Endert, voir la galerie"></a>
+                    <a href="<?php bloginfo("url")?>/gallery"><img src="<?php bloginfo("template_url")?>/img/footer/projet1.webp" width="80" height="100" loading="lazy" decoding="async" alt="Œuvre d'Annick Van Endert, voir la galerie"></a>
+                    <a href="<?php bloginfo("url")?>/gallery"><img src="<?php bloginfo("template_url")?>/img/footer/projet2.webp" width="80" height="100" loading="lazy" decoding="async" alt="Œuvre d'Annick Van Endert, voir la galerie"></a>
+                    <a href="<?php bloginfo("url")?>/gallery"><img src="<?php bloginfo("template_url")?>/img/footer/art2.webp" width="80" height="100" loading="lazy" decoding="async" alt="Œuvre d'Annick Van Endert, voir la galerie"></a>
+                    <a href="<?php bloginfo("url")?>/gallery"><img src="<?php bloginfo("template_url")?>/img/footer/gallery4.webp" width="80" height="100" loading="lazy" decoding="async" alt="Œuvre d'Annick Van Endert, voir la galerie"></a>
                 </div>
             </div>
         </div>

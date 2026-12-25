@@ -128,8 +128,11 @@
     .parrallax-img {
         position: relative;
         height: 50vh;
-        background: url("../../img/hero2.jpg") center / cover ;
+        background: url("../../img/hero2-mobile.webp") center / cover ;
         background-attachment: fixed;
+        @media (min-width: 768px) {
+            background-image: url("../../img/hero2.webp");
+        }
         &::before {
             content: "";
         position: absolute;

@@ -23,6 +23,17 @@ function ave_asset( $path ) {
 
 // Texte collé avec des retours à la ligne au milieu des phrases : un retour suivi
 // d'une minuscule devient une espace (ceux avant une majuscule sont gardés).
+
+/**
+ * Icône SVG intégrée (img/icons/NOM.svg), à la place des polices d'icônes externes.
+ * Enveloppée dans <i> pour garder les styles existants (couleur, taille, survol).
+ */
+function ave_icon( $name ) {
+	$file = get_template_directory() . '/img/icons/' . sanitize_file_name( $name ) . '.svg';
+	if ( is_readable( $file ) ) {
+		echo '<i class="ave-icon">' . trim( file_get_contents( $file ) ) . '</i>';
+	}
+}
 function ave_join_lines( $html ) {
    return preg_replace( '/<br\s*\/?>\s*(?=\p{Ll})/u', ' ', $html );
 }

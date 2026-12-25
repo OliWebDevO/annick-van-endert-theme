@@ -17,21 +17,23 @@
       <!-- Polices hébergées sur le serveur (styles/base/fonts.css) : préchargées pour un affichage rapide -->
       <link rel="preload" href="<?php echo esc_url( get_template_directory_uri() . '/fonts/cormorant-garamond-latin.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
       <link rel="preload" href="<?php echo esc_url( get_template_directory_uri() . '/fonts/jost-latin.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
-      <!-- Fav Icon -->
-      <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-      <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-      <!-- Swiper Js -->
+      <?php if ( ! is_front_page() && ! is_home() ) : // Image d'en-tête des pages (.hero-page) : élément principal, chargé tout de suite ?>
+      <link rel="preload" as="image" href="<?php echo esc_url( get_template_directory_uri() . '/img/hero-mobile.webp' ); ?>" media="not all and (min-width: 768px)" fetchpriority="high">
+      <link rel="preload" as="image" href="<?php echo esc_url( get_template_directory_uri() . '/img/hero.webp' ); ?>" media="(min-width: 768px)" fetchpriority="high">
+      <?php endif; ?>
+      <!-- Icônes : SVG intégrés (ave_icon() dans functions.php), plus de polices d'icônes externes -->
+      <?php if ( is_front_page() || is_home() ) : // Diaporama d'accueil seulement ?>
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  	  <link rel="stylesheet" href="<?php bloginfo("template_url")?>/plugins/fashion-slider.css">
+      <?php endif; ?>
       <!-- animate css -->
       <link rel="stylesheet" href="<?php bloginfo("template_url")?>/plugins/animate.css/animate.css">
       <link rel="stylesheet" href="<?php bloginfo("template_url")?>/plugins/simple-lightbox.min.css">
-  	  <link rel="stylesheet" href="<?php bloginfo("template_url")?>/plugins/fashion-slider.css">
       <!-- <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
     /> -->
     <!-- Fav Icon -->
-    <script src="https://kit.fontawesome.com/0144f75b4e.js" crossorigin="anonymous"></script>
    	<link rel="apple-touch-icon" sizes="180x180" href="<?php bloginfo("template_url")?>/img/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="<?php bloginfo("template_url")?>/img/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="<?php bloginfo("template_url")?>/img/favicon/favicon-16x16.png">

@@ -17,7 +17,7 @@
                                 <a href=""><?php the_title(); ?></a>
                             </div>
                             <div class="two-fade">
-                                <a href="<?php bloginfo("url")?>/gallery"><i class="fa-solid fa-paintbrush"></i></a>
+                                <a href="<?php bloginfo("url")?>/gallery" aria-label="Voir la galerie"><?php ave_icon( 'paintbrush' ); ?></a>
                             </div>
                         </div>
                     </div>

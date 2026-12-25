@@ -126,6 +126,7 @@
         captionType: 'data',
         captionsData: 'caption',
         overlayOpacity: 1,
+        scaleImageToRatio: true, // les petites photos remplissent la hauteur comme les autres
       })
     : null;
 

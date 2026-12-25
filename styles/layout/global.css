@@ -85,9 +85,12 @@ section {
         height: 50vh;
         position: relative;
         z-index: -1;
-        background: url(../../img/hero.jpg) center / cover;
+        background: url(../../img/hero-mobile.webp) center / cover; /* préchargée dans header.php */
         background-color: black;
         margin: 0;
+        @media (min-width: 768px) {
+            background-image: url(../../img/hero.webp);
+        }
         &:before {
             content: "";
             position: absolute;
@@ -242,4 +245,16 @@ section {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+}
+
+/* Icônes SVG intégrées (ave_icon) : taille et couleur héritées du texte, comme les anciennes polices d'icônes */
+.ave-icon {
+    display: inline-block;
+    line-height: 1;
+}
+
+.ave-icon svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
 }
