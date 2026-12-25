@@ -18,7 +18,7 @@ $ave_genres = array(
 $ave_icons = array(
 	'toile'     => 'paintbrush',
 	'dessin'    => 'pencil',
-	'sculpture' => 'hammer',
+	'sculpture' => 'trowel',
 	'divers'    => 'shapes',
 );
 ?>
