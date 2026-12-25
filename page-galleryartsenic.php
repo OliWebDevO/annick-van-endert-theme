@@ -4,7 +4,7 @@
   
         <div class="hero-page"></div>
         <div class="title-page">
-            <h2>Galerie Artsenic</h2>
+            <h1>Galerie Artsenic</h1>
         </div>
     </header>
 

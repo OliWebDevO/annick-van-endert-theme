@@ -4,7 +4,7 @@
   
         <div class="hero-page"></div>
         <div class="title-page">
-            <h2>Livre d'or</h2>
+            <h1>Livre d'or</h1>
         </div>
     </header>
 

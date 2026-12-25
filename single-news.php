@@ -30,7 +30,7 @@
                                     </div>
                                     <div class="news_post_title_container">
                                         <div class="news_post_title">
-                                            <a href="<?php the_permalink()?>"><h2><?php the_title(); ?></h2></a>
+                                            <a href="<?php the_permalink()?>"><h1><?php the_title(); ?></h1></a>
                                         </div>
                                         <div class="news_post_meta">
                                             <span class="news_post_author"><a href="#"><?php the_category(' | ') ; ?></a></span>

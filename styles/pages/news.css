@@ -2,8 +2,9 @@
     display: flex;
     justify-content: start;
     align-items: start;
-    h2 {
+    h1, h2 {
         margin-top: 0;
+        margin-bottom: 0.83em; /* marge par défaut d'un h2, pour que le titre h1 des news reste identique */
         font-family: "Playfair Display", serif;
         font-size: var(--fs-h2);
         color: orange;

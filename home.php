@@ -1,6 +1,9 @@
 <?php get_template_part("partials/header") ?>
 
 <?php get_template_part("partials/navigation") ?> 
+
+<!-- Titre principal pour Google et les lecteurs d'écran (masqué visuellement, le slider fait office de titre) -->
+<h1 class="sr-only">Annick Van Endert, artiste peintre et sculptrice belge</h1>
     
 <?php get_template_part("partials/slider") ?>
  

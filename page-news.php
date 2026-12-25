@@ -4,7 +4,7 @@
   
         <div class="hero-page"></div>
         <div class="title-page">
-            <h2>News</h2>
+            <h1>News</h1>
         </div>
     </header>
 

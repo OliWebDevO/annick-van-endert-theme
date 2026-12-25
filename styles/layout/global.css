@@ -110,7 +110,7 @@ section {
     display: flex;
     justify-content: center;
     align-items: center;
-    h2 {
+    h1, h2 {
         font-size: var(--fs-h1);
         color: white;
 
@@ -230,3 +230,16 @@ section {
     transform: translateX(0);
     transition: opacity 0.5s ease-out, transform 0.5s
 } */
+
+/* Texte réservé aux moteurs de recherche et lecteurs d'écran (masqué visuellement) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
