@@ -23,7 +23,7 @@ $ave_icons = array(
 );
 ?>
 <section class="two-section" aria-labelledby="two-heading">
-            <h2 class="h3 two-heading" id="two-heading">// Galerie</h2>
+            <h2 class="h3 two-heading" id="two-heading">GALERIE</h2>
             <div class="two" data-genre-cards>
                 <?php
                 $loop = new WP_Query( array(

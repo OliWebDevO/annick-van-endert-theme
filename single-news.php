@@ -65,7 +65,7 @@
                             <!-- Archive -->
                             <div class="sidebar_section">
                                 <div class="sidebar_section_title">
-                                    <h3>NEWS // Catégories</h3>
+                                    <h3>Catégories</h3>
                                 </div>
                                 <?php
                                 $categories = get_categories( array(
@@ -87,7 +87,7 @@
 
                             <div class="sidebar_section">
                                 <div class="sidebar_section_title">
-                                    <h3>NEWS // Annick</h3>
+                                    <h3>News Annick</h3>
                                 </div>
                                 
                                 <div class="latest_posts">
@@ -128,7 +128,7 @@
 
                             <div class="sidebar_section">
                                 <div class="sidebar_section_title">
-                                    <h3>NEWS // Général</h3>
+                                    <h3>News générales</h3>
                                 </div>
                                 <div class="latest_posts">
                                     

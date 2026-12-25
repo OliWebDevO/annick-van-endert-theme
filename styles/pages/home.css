@@ -197,7 +197,10 @@
     align-items: stretch;
 }
 .two-heading {
-    margin-left: -3%; /* même départ que .two */
+    width: 100%;
+    margin-left: -3%; /* même largeur et départ que .two : centré sur la rangée de cartes */
+    margin-bottom: 4.5rem;
+    text-align: center;
 }
 
 .two {
@@ -312,7 +315,7 @@
     .two-heading {
         width: 100%;
         max-width: 26rem; /* aligné sur les cartes */
-        margin: 0 auto 1rem;
+        margin: 0 auto 3.5rem;
     }
     .two {
         flex-direction: column;
