@@ -53,6 +53,8 @@
         justify-content: center;
         height: auto;
     }
+    /* Mobile : le texte d'abord, la composition (2 tableaux + carré orange) en dessous */
+    .one .s1-txt,
     .four .s1-txt {
         order: -1;
     }
@@ -140,9 +142,7 @@
     box-shadow: var(--shadow-sm);
 }
 
-/* Mobile/tablette : composition carré orange + 2 photos, mêmes proportions que le desktop.
-   Boîte au ratio fixe ; photo haute à 0, photo basse décalée d'autant sous le haut du carré
-   que la photo haute dépasse au-dessus (composition symétrique). */
+/* Mobile/tablette : textes et composition l'un sous l'autre, pleine largeur */
 @media (max-width: 1050px) {
     .s1-container {
         gap: 40px;
@@ -155,43 +155,49 @@
     }
     .s1-imgs {
         width: 80vw;
-        height: auto;
-        aspect-ratio: 100 / 76;
         margin: 0;
-    }
-    .s1-imgs img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 3 / 4;
-        object-fit: cover;
-    }
-    .s1-img1,
-    .s1-img3 {
-        top: 0;
-    }
-    .s1-img2,
-    .s1-img4 {
-        top: 26.32%;
-    }
-    .s1-form1,
-    .s1-form3 {
-        top: 13.16%;
-        left: 29.5%;
-        right: auto;
-        width: 41%;
-        height: 73.68%;
-    }
-    .s1-form2,
-    .s1-form4 {
-        top: 7.24%;
-        left: 25%;
-        right: auto;
-        width: 50%;
-        height: 85.53%;
     }
 }
 
-/* Section des cartes : titre « // Galerie » au-dessus, aligné sur la première carte */
+/* Composition (2 tableaux en quinconce + carrés oranges), identique sur mobile et desktop :
+   boîte au ratio fixe ; photo haute à 0, photo basse décalée d'autant sous le haut du carré
+   que la photo haute dépasse au-dessus ; carrés centrés dans la boîte. */
+.s1-imgs {
+    height: auto;
+    aspect-ratio: 100 / 76;
+}
+.s1-imgs img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+.s1-img1,
+.s1-img3 {
+    top: 0;
+}
+.s1-img2,
+.s1-img4 {
+    top: 26.32%;
+}
+.s1-form1,
+.s1-form3 {
+    top: 13.16%;
+    left: 29.5%;
+    right: auto;
+    width: 41%;
+    height: 73.68%;
+}
+.s1-form2,
+.s1-form4 {
+    top: 7.24%;
+    left: 25%;
+    right: auto;
+    width: 50%;
+    height: 85.53%;
+}
+
+/* Sections des cartes (galeries Annick et Artsenic) : titre centré au-dessus des cartes */
 .two-section {
     flex-direction: column;
     align-items: stretch;
@@ -496,4 +502,45 @@
     flex: 1; /* points centrés entre les deux flèches */
     justify-content: center;
     width: auto;
+}
+
+/* Desktop : même espace entre toutes les sections de l'accueil.
+   Les sections et les compositions ne dépendent plus de la hauteur de l'écran (80vh / 100vh) :
+   chaque bloc épouse son contenu, et l'écart entre deux sections est toujours --home-gap.
+   La composition (2 photos + carrés) est la même que sur mobile (voir plus haut). */
+@media (min-width: 1051px) {
+    .wrapper:has(> .one) {
+        --home-gap: 10rem;
+        margin-block: 0;
+        padding-block: var(--home-gap);
+        display: flex;
+        flex-direction: column;
+        gap: var(--home-gap);
+    }
+    .wrapper > .one,
+    .wrapper > .two-section,
+    .wrapper > .three,
+    .wrapper > .four {
+        height: auto;
+        margin: 0;
+        padding: 0;
+    }
+    .wrapper .s1-container {
+        align-items: flex-start;
+    }
+    .wrapper .s1-txt {
+        height: auto;
+    }
+    .wrapper .s1-txt > :first-child {
+        margin-top: 0;
+    }
+    .wrapper .two {
+        height: auto;
+    }
+    .wrapper .two-heading {
+        margin-top: 0;
+    }
+    main:has(> .wrapper > .one) ~ .parrallax {
+        margin-top: 0; /* l'écart vient déjà du bas de la section (--home-gap) */
+    }
 }

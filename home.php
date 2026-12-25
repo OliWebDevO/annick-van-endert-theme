@@ -12,6 +12,15 @@
 <?php get_template_part("partials/gallery") ?>
  
 <?php get_template_part("partials/artsenic") ?>
+
+<?php get_template_part( "partials/gallery", null, array(
+    'id'      => 'artsenic',
+    'title'   => 'GALERIE ARTSENIC',
+    'cards'   => 'accueil-artsenic',
+    'works'   => 'oeuvre-artsenic',
+    'gallery' => '/galleryartsenic/',
+    'label'   => 'Voir la galerie Artsenic',
+) ) ?>
  
 <?php get_template_part("partials/news") ?>
  

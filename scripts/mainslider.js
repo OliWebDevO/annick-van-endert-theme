@@ -136,9 +136,8 @@ backToTop.addEventListener('click', ()=>{
    prend le glissement, les flèches et les points ; les 3 autres le suivent avec un retard
    croissant. Un toucher sur le cube ouvre la galerie filtrée de la carte affichée.
    Construit sous 1051px, détruit au-delà (les 4 cartes côte à côte reprennent). */
-;(() => { // « ; » : la ligne précédente du fichier n'en a pas
-  const cardsEl = document.querySelector('[data-genre-cards]');
-  if (!cardsEl || !window.Swiper) return;
+;document.querySelectorAll('[data-genre-cards]').forEach((cardsEl) => { // « ; » : la ligne précédente du fichier n'en a pas
+  if (!window.Swiper) return;
 
   const small = window.matchMedia('(max-width: 1050px)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -255,4 +254,4 @@ backToTop.addEventListener('click', ()=>{
   };
   small.addEventListener('change', sync);
   sync();
-})();
+});
