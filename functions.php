@@ -21,6 +21,12 @@ function ave_asset( $path ) {
    return get_template_directory_uri() . '/' . $path . '?v=' . filemtime( get_template_directory() . '/' . $path );
 }
 
+// Texte collé avec des retours à la ligne au milieu des phrases : un retour suivi
+// d'une minuscule devient une espace (ceux avant une majuscule sont gardés).
+function ave_join_lines( $html ) {
+   return preg_replace( '/<br\s*\/?>\s*(?=\p{Ll})/u', ' ', $html );
+}
+
 // Générer les tailles réduites des images JPEG/PNG en WebP (plus légères). L'original reste intact.
 add_filter( 'image_editor_output_format', function ( $formats ) {
    $formats['image/jpeg'] = 'image/webp';

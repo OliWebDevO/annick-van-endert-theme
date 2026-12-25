@@ -1,131 +1,346 @@
-.gallery {
-    -webkit-column-count: 5; /* Chrome, Safari, Opera */
-    -moz-column-count: 5; /* Firefox */
-    column-count: 5;
-    img {
-        transition: ease-in-out .9s;
-        }
-}
-@media (max-width: 1400px) {
-.gallery {
-    -webkit-column-count: 4; /* Chrome, Safari, Opera */
-    -moz-column-count: 4; /* Firefox */
-    column-count: 4;
-    }
-}
-@media (max-width: 900px) {
-.gallery {
-    -webkit-column-count: 3; /* Chrome, Safari, Opera */
-    -moz-column-count: 3; /* Firefox */
-    column-count: 3;
-    }
-}
-@media (max-width: 700px) {
-.gallery {
-    -webkit-column-count: 2; /* Chrome, Safari, Opera */
-    -moz-column-count: 2; /* Firefox */
-    column-count: 2;
-    }
-}
-.gallery img{ width: 100%; height: auto; padding: 7px 0;}
-@media (max-width: 500px) {
-.gallery {
-    -webkit-column-count: 1; /* Chrome, Safari, Opera */
-    -moz-column-count: 1; /* Firefox */
-    column-count: 1;
-    }
-}
-.gallerySwitchSmall {
-    img { object-fit: cover;
-          object-position: center;
-          max-width: 60vw;
-          margin: 7px 0 7px 10vw;
-          max-height: 80vh;
-          transition: ease-in-out .9s;
-            }
-    -webkit-column-count: 1; /* Chrome, Safari, Opera */
-    -moz-column-count: 1; /* Firefox */
-    column-count: 1;
-
-}
-.gallerySwitch {
-    -webkit-column-count: 3; /* Chrome, Safari, Opera */
-    -moz-column-count: 3; /* Firefox */
-    column-count: 3;
-    img {
-        padding: 6px 1px;
-        transition: ease-in-out .9s;
-        }
-}
-
-@media (max-width: 600px) {
-    .gallerySwitch {
-        -webkit-column-count: 1; /* Chrome, Safari, Opera */
-        -moz-column-count: 1; /* Firefox */
-        column-count: 1;
-        img {
-            padding: 6px 1px;
-            transition: ease-in-out .9s;
-            }
-    }
-}
-
-.hide {
-    /* display: none; */
-    transform: scale(0);
-    opacity: 0;
-    transition: ease-in-out .9s;
-}
-.destroy {
-    display: none;
-}
-
-
-.gallery-btns {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 70px;
-    margin-bottom: 30px;
-}
-.gallery-btns2 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-top: 30px;
-    margin-bottom: 50px;
-    button {
-        margin-bottom: 10px;
-    }
-}
-.gal {
-    border-radius: 10px;
-    margin-right: 10px;
-    text-decoration: none;
-        font-family: "Jost", sans-serif;
-        color: white;
-        transition: ease-in-out 0.5s;
-}
+/* Pagination des actualités (li.active) */
 .active {
     transition: ease-in-out 0.5s;
     background-color: #130d05;
     border: none;
     scale: 1.1;
     color: white;
-    border-radius: 5px;
+    border-radius: var(--radius);
 }
-.gal-cont-img {
-    position: relative;
-    z-index: 1;
+
+/* ---------- Galerie : mosaïque organique (partials/gallery-wall.php, scripts/gallery.js) ---------- */
+.gallery-wall-section {
+    --wall-gap: 0.75rem;
+    width: calc(100% - 2rem);
+    max-width: 96rem;
+    margin: 3rem auto 5rem;
 }
-.gal-titre {
-    position: absolute;
-    bottom: 15px;
-    left: 5px;
-    width: calc(100% - 5px);
-    background-color: rgba(0, 0, 0, 0.485);
-    padding: 5px;
-    z-index: 2;
+
+@media (min-width: 768px) {
+    .gallery-wall-section {
+        --wall-gap: 1.5rem;
+        width: calc(100% - 4rem);
+        margin-top: 4rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .gallery-wall-section {
+        width: 90vw;
+    }
+}
+
+/* Collections : deux onglets */
+.gallery-wall__collections {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.gallery-wall__collection {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.5rem;
+    border-bottom: 2px solid transparent;
+    color: #5c5346;
+    font-size: var(--fs-h5);
+    font-weight: 500;
+}
+
+.gallery-wall__collection:hover {
+    color: #130d05;
+}
+
+.gallery-wall__collection[aria-current="page"] {
+    border-bottom-color: orange;
+    color: #130d05;
+}
+
+/* Filtres : pastilles ; sur mobile une ligne qui défile horizontalement */
+.gallery-wall__filters {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 -1rem 2rem;
+    padding: 0.25rem 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.gallery-wall__filters::-webkit-scrollbar {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .gallery-wall__filters {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 0 0 3rem;
+        padding: 0;
+        overflow: visible;
+    }
+}
+
+.gallery-wall__filter {
+    display: inline-flex;
+    flex: none;
+    align-items: baseline; /* compteur sur la même ligne de base que le libellé */
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.625rem 1.5rem;
+    border: 1px solid rgba(19, 13, 5, 0.25);
+    border-radius: 999px;
+    background: white;
+    color: #130d05;
+    font-family: "Jost", sans-serif;
+    font-size: var(--fs-body);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.gallery-wall__filter:hover {
+    border-color: #130d05;
+}
+
+.gallery-wall__filter[aria-pressed="true"] {
+    border-color: #130d05;
+    background: #130d05;
     color: white;
+}
+
+.gallery-wall__count {
+    color: #6b6255;
+    font-size: var(--fs-small);
+}
+
+.gallery-wall__filter[aria-pressed="true"] .gallery-wall__count {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.gallery-wall__filter:focus-visible,
+.gallery-wall__collection:focus-visible,
+.gallery-wall__link:focus-visible {
+    outline: 3px solid #130d05;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .gallery-wall__filter {
+        transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+}
+
+/* Mosaïque : colonnes CSS sans JavaScript */
+.gallery-wall {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: var(--wall-gap);
+}
+
+.gallery-wall__item {
+    margin-bottom: var(--wall-gap);
+    break-inside: avoid;
+}
+
+@media (min-width: 768px) {
+    .gallery-wall {
+        columns: 3;
+    }
+}
+
+@media (min-width: 1280px) {
+    .gallery-wall {
+        columns: 4;
+    }
+}
+
+/* Placement calculé par scripts/gallery.js : chaque vignette à sa position */
+.gallery-wall--js {
+    position: relative;
+    height: var(--wall-h, auto);
+    columns: auto;
+}
+
+.gallery-wall--js .gallery-wall__item {
+    position: absolute;
+    top: var(--y, 0);
+    left: var(--x, 0);
+    width: var(--w, 100%);
+    margin-bottom: 0;
+}
+
+.gallery-wall--js .gallery-wall__link {
+    height: var(--h, auto);
+    aspect-ratio: auto;
+}
+
+/* Vignette : le vrai format de l'œuvre, sans recadrage */
+.gallery-wall__link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--ratio);
+    border-radius: var(--radius);
+    background: #f4efe6;
+}
+
+.gallery-wall__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-wall__caption {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 2.5rem 0.75rem 0.75rem;
+    background: linear-gradient(to top, rgba(19, 13, 5, 0.85), rgba(19, 13, 5, 0));
+    color: white;
+}
+
+.gallery-wall__title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: var(--fs-h5);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.gallery-wall__details {
+    display: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-family: "Jost", sans-serif;
+    font-size: var(--fs-small);
+}
+
+@media (min-width: 768px) {
+    .gallery-wall__caption {
+        padding: 3rem 1rem 1rem;
+    }
+
+    .gallery-wall__details {
+        display: block;
+    }
+}
+
+/* Souris : la légende apparaît au survol (toujours visible au toucher et au clavier) */
+@media (hover: hover) and (min-width: 768px) {
+    .gallery-wall__caption {
+        opacity: 0;
+    }
+
+    .gallery-wall__link:hover .gallery-wall__caption,
+    .gallery-wall__link:focus-visible .gallery-wall__caption {
+        opacity: 1;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .gallery-wall__img {
+        transition: transform 0.6s ease;
+    }
+
+    .gallery-wall__caption {
+        transition: opacity 0.4s ease;
+    }
+
+    .gallery-wall__link:hover .gallery-wall__img {
+        transform: scale(1.04);
+    }
+}
+
+/* Apparition au défilement */
+@media (prefers-reduced-motion: no-preference) {
+    .gallery-wall--reveal .gallery-wall__item {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay: var(--wall-delay, 0ms);
+    }
+
+    .gallery-wall--reveal .gallery-wall__item.is-in {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Visionneuse (SimpleLightbox) : fond sombre, commandes blanches.
+   Sélecteurs plus précis que ceux du plugin, chargé après ce fichier. */
+div.sl-overlay {
+    background: #130d05;
+}
+
+.sl-wrapper button.sl-close,
+.sl-wrapper .sl-navigation button.sl-prev,
+.sl-wrapper .sl-navigation button.sl-next,
+.sl-wrapper div.sl-counter {
+    color: white;
+}
+
+.sl-wrapper div.sl-counter {
+    font-family: "Jost", sans-serif;
+}
+
+/* Légende comme sur les vignettes : texte blanc sur un fondu noir, sans bande */
+.sl-wrapper .sl-image div.sl-caption {
+    padding: 4rem 1.5rem 1.25rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+    color: white;
+    text-align: left;
+}
+
+.gallery-wall__lb-title {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-size: var(--fs-h4);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.gallery-wall__lb-details {
+    display: block;
+    margin-top: 0.25rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-family: "Jost", sans-serif;
+    font-size: var(--fs-small);
+}
+
+/* Grand écran : flèches et croix contre le tableau (positions calculées par scripts/gallery.js) */
+@media (min-width: 768px) {
+    div.sl-wrapper button.sl-close {
+        top: var(--sl-close-y, 16px);
+        right: var(--sl-close-x, 16px);
+        margin: 0;
+        border-radius: 50%;
+        background: rgba(19, 13, 5, 0.6); /* croix lisible sur toutes les œuvres */
+        transform: var(--sl-close-shift, none);
+        transition: var(--sl-close-transition, none);
+    }
+
+    /* filter plutôt qu'opacity : le plugin écrit opacity en ligne sur ces boutons */
+    div.sl-wrapper button.sl-close,
+    div.sl-wrapper .sl-navigation button.sl-prev,
+    div.sl-wrapper .sl-navigation button.sl-next {
+        filter: opacity(var(--sl-fade, 1));
+    }
+
+    div.sl-wrapper .sl-navigation button.sl-prev {
+        left: var(--sl-prev-x, 20px);
+    }
+
+    div.sl-wrapper .sl-navigation button.sl-next {
+        right: var(--sl-next-x, 20px);
+    }
+}
+
+div.sl-spinner {
+    border-color: rgba(255, 255, 255, 0.6);
 }

@@ -17,4 +17,7 @@
   /* Line heights */
   --lh-body:    1.6;
   --lh-heading: 1.1;
+
+  /* Arrondi unique des angles (vignettes, images, carrés oranges, formulaire…) */
+  --radius:     4px;
 }

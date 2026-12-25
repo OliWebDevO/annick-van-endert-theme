@@ -6,6 +6,7 @@ body {
   font-family: "Jost", sans-serif;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
+  font-variant-numeric: lining-nums; /* Cormorant : chiffres alignés sur le texte (pas de chiffres descendants) */
 }
 
 h1, h2, h3, h4, h5, h6 {

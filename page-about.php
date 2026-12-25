@@ -37,7 +37,7 @@
                     <?php the_title(); ?>
                     </h2>
                     <div class="paragraph">
-                    <?php the_excerpt(); ?>
+                    <?php echo ave_join_lines( apply_filters( 'the_excerpt', get_the_excerpt() ) ); ?>
                     </div>
                 </div>
             </div>
@@ -72,7 +72,7 @@
                     <?php the_title(); ?>
                     </h2>
                     <div class="paragraph">
-                    <?php the_excerpt(); ?>
+                    <?php echo ave_join_lines( apply_filters( 'the_excerpt', get_the_excerpt() ) ); ?>
                     </div>
                 </div>
                 <div class="about-desktop" >

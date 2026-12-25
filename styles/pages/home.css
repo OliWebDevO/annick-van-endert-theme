@@ -21,7 +21,7 @@
     margin-right: 2.5vw;
     position :relative;
     img {
-        border-radius: 5px;
+        border-radius: var(--radius);
     }
 }
 @media (max-width: 1050px) {
@@ -102,6 +102,7 @@
     width: 41%;
     height: 37.5%;
     background-color: rgba(255, 166, 0, 0.876);
+    border-radius: var(--radius);
 }
 .s1-form2{
     position: absolute;
@@ -111,6 +112,7 @@
     width: 49.5%;
     height: 43.7%;
     background-color: rgba(255, 166, 0, 0.226);
+    border-radius: var(--radius);
 }
 .s1-form3{
     position: absolute;
@@ -120,6 +122,7 @@
     width: 41.5%;
     height: 38%;
     background-color: rgba(255, 166, 0, 0.876);
+    border-radius: var(--radius);
 }
 .s1-form4{
     position: absolute;
@@ -129,6 +132,7 @@
     width: 49.5%;
     height: 43.7%;
     background-color: rgba(255, 166, 0, 0.226);
+    border-radius: var(--radius);
 }
 
 /* Mobile/tablette : composition carré orange + 2 photos, mêmes proportions que le desktop.
@@ -198,13 +202,13 @@
         width: 15vw;
         object-fit: cover;
         object-position: center;
-        border-radius: 5px 5px 0 0;
+        border-radius: var(--radius) var(--radius) 0 0;
     }
     &:hover img {
             opacity:0.9;
     }
     .two-text {
-        border-radius: 0 0 5px 5px;
+        border-radius: 0 0 var(--radius) var(--radius);
         a {
             font-family: "Jost", sans-serif;
             color: black;
@@ -236,7 +240,7 @@
     text-align: center;
     background-color: rgba(255, 166, 0, 0.065);
     transition: .5s;
-    border-radius: 0 0 5px 5px;
+    border-radius: 0 0 var(--radius) var(--radius);
     a {
         line-height: 25px;
 

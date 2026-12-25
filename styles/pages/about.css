@@ -36,7 +36,7 @@
     img {
         object-fit: cover;
         object-position: center;
-        border-radius: 5px;
+        border-radius: var(--radius);
         width: 37.5vw;
     }
     .grid-img-1 {

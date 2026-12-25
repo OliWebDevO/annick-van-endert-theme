@@ -17,7 +17,7 @@
     height: 75px;
     background-color: white;
     transform: rotate(45deg);
-    border-radius: 5%;
+    border-radius: var(--radius);
 } */
 .hero2 {
     background: url(../../img/hero2.jpg) top / cover;

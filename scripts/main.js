@@ -8,8 +8,6 @@ function topFunction() {
 }
 
 
-// simple gallery
-var lightbox = new SimpleLightbox('.gallery a', { /* options */ });
 
 // Lenis
 
@@ -129,58 +127,5 @@ window.addEventListener('hashchange', scrollToAboutSection);
 
 
 
-let container2 = document.querySelector('.gallery-btns2');
-
-if (container2) container2.addEventListener('click', (event)=> {
-  
-// On check si on est bien sur un bouton
-if (event.target.classList.contains('gal')) {
-    // On vérifie si le bouton a déjà une classe active
-    if (event.target.classList.contains('active')) {
-        event.target.classList.remove('active') 
-        // On vérifie si l'élément cliqué n'a pas déjà une classe active 
-    } else {
-        // Si mon container a un autre enfant que celui sur lequel je suis en train de cliquer qui possède déjà la classe active
-        if (container2.querySelector('.active')) {
-            container2.querySelector('.active').classList.remove('active') 
-        }
-        // Si mon wrapper n'a aucun enfant qui a la classe active alors ... 
-        event.target.classList.add('active')
-        var selector = event.target.getAttribute('data-filter')
-            // console.log(selector)
-            let imgs = document.querySelectorAll('.gallery .gal-cont-img')
-            imgs.forEach(img => {
-              if (selector === '*') {
-                img.classList.remove('hide')
-                setTimeout(() => {
-                  img.classList.remove('destroy')
-                }, "100");
-                document.querySelector('.gallery').classList.remove('gallerySwitchSmall')
-                document.querySelector('.gallery').classList.remove('gallerySwitch')
-              } else if (img.getAttribute('data-filter') !== selector) {
-                img.classList.add('hide')
-                setTimeout(() => {
-                  img.classList.add('destroy')
-                }, "100");
-                if (event.target.getAttribute('data-filter') === '2020'){
-                  document.querySelector('.gallery').classList.remove('gallerySwitch')
-                  document.querySelector('.gallery').classList.add('gallerySwitchSmall')
-                } else { 
-                  document.querySelector('.gallery').classList.remove('gallerySwitchSmall')
-                  document.querySelector('.gallery').classList.add('gallerySwitch')
-                }
-              } else {
-                
-                  img.classList.remove('hide')
-                  setTimeout(() => {
-                    img.classList.remove('destroy')
-                  }, "100");
-                  
-              }
-            })
-            // if (selector != document.querySelector('.gallery img').getAttribute('data-filter')) {document.querySelector('.gallery img').classList.add('hide') }
-     } 
-}
-});
 
 
